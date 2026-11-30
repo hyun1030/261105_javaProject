@@ -23,7 +23,7 @@ public class WordMain {
 			
 			try {
 				menu = scan.nextInt();
-				
+				scan.nextLine();
 				switch(menu) {
 				case 1: wc.insertWord(scan); break;
 				case 2: wc.searchWord(scan); break;
@@ -41,7 +41,8 @@ public class WordMain {
 				System.out.println("입력값이 잘못되었습니다.");
 				scan.nextLine();
 			} catch (Exception e) {
-				System.out.println("다시 입력해주세요.");
+				System.out.println(e.getMessage());
+				//System.out.println("다시 입력해주세요.");
 				scan.nextLine();
 				
 			}
