@@ -1,5 +1,11 @@
 package wordPackage;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -10,7 +16,7 @@ import java.util.Scanner;
 public class WordController {
 	private List<Word> wordBook = new ArrayList<>();
 	// 기본단어 추가
-	// 1. 단어 등록 | 2. 단어검색 | 3. 단어수정 | 4. 전체단어출력 | 5. 단어삭제 | 6. 종료
+	// 1. 단어 등록 | 2. 단어검색 | 3. 단어수정 | 4. 전체단어출력 | 5. 단어삭제 | 6. 파일로 내보내기 | 7. 종료
 	public WordController() {
 		
 		List<String> list = new ArrayList<>(Arrays.asList("뜻1","뜻2","뜻3"));
@@ -124,5 +130,44 @@ public class WordController {
 		System.out.println(wordBook.get(wordIndex));
 		
 	}
+	
+	// 6. 파일 내보내기
+	public void fileExport() throws IOException {
+		// 파일로 출력
+		// StringBuffer 객체사용 => 추가 기능 append()
+		// String 확장버전
+		// StringBuffer => String 객체로 변환하여 저장
+		
+		BufferedWriter bw = new BufferedWriter(new FileWriter("word.txt"));
+		
+		StringBuffer sb = new StringBuffer();
+		sb.append("--단어장--\n");
+		for(Word w : wordBook) {
+			sb.append(w);
+			sb.append("\n");
+		}
+		bw.write(sb.toString());
+		System.out.println("파일 입력 완료");
+		bw.close();
+		
+//		try {
+//			BufferedWriter br = new BufferedWriter(new FileWriter("word.txt"));
+//			
+//			for(int i=0; i<wordBook.size(); i++) {
+//				
+//				br.write("단어"+wordBook.get(i)+ "\n");
+//				
+//			}
+//				
+//			br.close();
+//			
+//		} catch (FileNotFoundException e) {
+//			e.printStackTrace();
+//			
+//		} catch (Exception e) {
+//			e.printStackTrace();
+//		}
+	}
+	
 	
 }

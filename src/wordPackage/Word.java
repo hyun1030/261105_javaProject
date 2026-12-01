@@ -7,7 +7,7 @@ import java.util.Objects;
 public class Word implements Comparable<Word> {
 	// 하나의 단어에 뜻이 여러개 저장될 수 있게 설계
 	// 뜻에 띄어쓰기를 포함
-	// 1. 단어 등록 | 2. 단어검색 | 3. 단어수정 | 4. 전체단어출력 | 5. 단어삭제 | 6. 종료
+	// 1. 단어 등록 | 2. 단어검색 | 3. 단어수정 | 4. 전체단어출력 | 5. 단어삭제 | 6. 파일로 내보내기 | 7. 종료
 	
 	private String word;
 	private List<String> mean = new ArrayList<>();

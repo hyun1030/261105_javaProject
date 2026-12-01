@@ -32,13 +32,16 @@ public class Exam01 {
 		List<Customer> customer = new ArrayList<>();
 		customer.add(new Customer("신형만",40,100));
 		customer.add(new Customer("봉미선",35,100));
-		customer.add(new Customer("짱구",5,80));
+		customer.add(new Customer("짱구",18,100));
 		customer.add(new Customer("짱아",3,80));
 		customer.add(new Customer("흰둥이",8,80));
 		
 		//1. 비용을 계산 => 총 여행 비용 => 출력
+		//stream 객체는 customer -> int 형 변환
 		int sum = customer
-				.stream().map(n -> n.getMoney()).mapToInt(n -> n.intValue()).sum();
+				.stream().map(n -> n.getMoney())
+				.mapToInt(n -> n.intValue())
+				.sum();
 		System.out.println("총 여행 비용 : "+sum);
 		System.out.println("------");
 		
