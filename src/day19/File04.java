@@ -17,6 +17,8 @@ public class File04 {
 		System.out.println(file2.getName());  	 // 파일명.확장자
 		System.out.println(file2.getPath());  	 // 경로+파일명.확장자
 		System.out.println(file2.getParent());   // 경로만
+		
+		file2.exists(); // 파일의 존재 여부를 확인 T/F
 
 	}
 

@@ -11,6 +11,9 @@ public class BankMain {
 		
 		BankController bc = new BankController();
 		
+		// 내계좌 지정하기
+		bc.myname(scan);
+		
 		
 		int menu = 0;
 		do {
@@ -19,9 +22,9 @@ public class BankMain {
 			menu = scan.nextInt();
 			
 			switch(menu) {
-			case 1: bc.DepositBank(); break;
-			case 2: bc.WithdrawalBank(); break;
-			case 3: bc.RemittanceBank(); break;
+			case 1: bc.DepositBank(scan); break;
+			case 2: bc.WithdrawalBank(scan); break;
+			case 3: bc.RemittanceBank(scan); break;
 			case 4: bc.MyBank(); break;
 			case 5: 
 				System.out.println("종료");
